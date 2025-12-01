@@ -1,0 +1,151 @@
+<!-- Main app layout with sidenav -->
+<mat-toolbar color="primary" class="app-toolbar">
+  <button mat-icon-button (click)="toggleSidenav()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="spacer"></span>
+  <h1 class="toolbar-title">{{ title() }}</h1>
+  <span class="spacer"></span>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav (openedChange)="sidenavOpenedChange($event)" mode="side" class="sidenav">
+    <mat-nav-list class="nav-list">
+      <!-- Main category -->
+      <mat-list-item class="category-header">Main</mat-list-item>
+      @for (item of getItemsByCategory('Main'); track item.route) {
+        <a [routerLink]="item.route" mat-list-item class="nav-link" (click)="closeSidenav()">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+
+      <!-- Basics category -->
+      <mat-list-item class="category-header">Basics</mat-list-item>
+      @for (item of getItemsByCategory('Basics'); track item.route) {
+        <a [routerLink]="item.route" mat-list-item class="nav-link" (click)="closeSidenav()">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+
+      <!-- Intermediate category -->
+      <mat-list-item class="category-header">Intermediate</mat-list-item>
+      @for (item of getItemsByCategory('Intermediate'); track item.route) {
+        <a [routerLink]="item.route" mat-list-item class="nav-link" (click)="closeSidenav()">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+
+      <!-- Advanced category -->
+      <mat-list-item class="category-header">Advanced</mat-list-item>
+      @for (item of getItemsByCategory('Advanced'); track item.route) {
+        <a [routerLink]="item.route" mat-list-item class="nav-link" (click)="closeSidenav()">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="sidenav-content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<style scoped>
+  :host {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  .app-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 64px;
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .toolbar-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .sidenav-container {
+    margin-top: 64px;
+    /* occupy remaining viewport height below the fixed toolbar */
+    height: calc(100vh - 64px);
+    display: flex;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .sidenav {
+    width: 250px;
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+    height: 100%;
+  }
+
+  .nav-list {
+    padding-top: 0;
+  }
+
+  .category-header {
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.54);
+    padding: 16px 16px 8px 16px;
+    cursor: default;
+    pointer-events: none;
+    height: auto;
+  }
+
+  .nav-link {
+    color: rgba(0, 0, 0, 0.87);
+    padding: 8px 16px;
+  }
+
+  .nav-link:hover {
+    background: rgba(63, 81, 181, 0.04);
+  }
+
+  .sidenav-content {
+    flex: 1 1 auto;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Make routed pages fill available width and height */
+  router-outlet + * {
+    flex: 1 1 auto;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    max-width: none;
+  }
+
+  @media (max-width: 768px) {
+    .sidenav {
+      width: 200px;
+    }
+
+    .toolbar-title {
+      font-size: 1rem;
+    }
+  }
+</style>

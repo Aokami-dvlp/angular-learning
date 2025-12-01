@@ -1,0 +1,240 @@
+<div class="page-container">
+  <h1>02 - Componenti</h1>
+
+  <mat-card class="lead">
+    <mat-card-content>
+      <p>
+        I componenti sono i building block fondamentali di Angular. Questa pagina approfondisce
+        i <strong>standalone components</strong>, il nuovo approccio (Angular 14+) che semplifica
+        lo sviluppo eliminando la necessità dei moduli NgModule. Scopri come crearli, usarli e
+        ottimizzare il processo con GitHub Copilot.
+      </p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-divider></mat-divider>
+
+  <section class="section">
+    <h2>Cosa è un Componente</h2>
+    <p>
+      Un componente in Angular è una classe TypeScript decorata con <code>@Component</code> che
+      combina tre elementi: logica (class), template (HTML) e stili (CSS/SCSS). Ogni componente
+      ha un ciclo di vita e gestisce uno specifico aspetto dell'interfaccia.
+    </p>
+    <p><strong>Parti principali di un componente:</strong></p>
+    <mat-list>
+      <mat-list-item><strong>Selector:</strong> il tag HTML con cui usare il componente (es. <code>app-counter</code>).</mat-list-item>
+      <mat-list-item><strong>Template:</strong> il markup HTML che definisce la view.</mat-list-item>
+      <mat-list-item><strong>Styles:</strong> i fogli di stile locali al componente.</mat-list-item>
+      <mat-list-item><strong>Logica:</strong> la classe TypeScript con proprietà, metodi e lifecycle hooks.</mat-list-item>
+      <mat-list-item><strong>Change Detection Strategy:</strong> come Angular rileva i cambiamenti (OnPush per performance).</mat-list-item>
+    </mat-list>
+  </section>
+
+  <mat-divider></mat-divider>
+
+  <section class="section">
+    <h2>Standalone Components: la nuova era</h2>
+    <p>
+      Prima di Angular 14, i componenti richiedevano un modulo NgModule per funzionare.
+      I <strong>standalone components</strong> rimuovono questa necessità: sono autonomi e
+      importano direttamente i moduli/componenti di cui hanno bisogno.
+    </p>
+
+    <h3>Vantaggi degli Standalone Components</h3>
+    <mat-list>
+      <mat-list-item><strong>Semplicità:</strong> meno boilerplate, niente ngModule.</mat-list-item>
+      <mat-list-item><strong>Riutilizzabilità:</strong> ogni componente è self-contained e facilmente portabile.</mat-list-item>
+      <mat-list-item><strong>Tree-shaking migliore:</strong> solo le dipendenze usate sono incluse nel bundle.</mat-list-item>
+      <mat-list-item><strong>Modularità:</strong> strutture di progetto più intuitive.</mat-list-item>
+    </mat-list>
+
+    <h3>Anatomia di uno Standalone Component</h3>
+    <p>Ecco la struttura minimale di uno standalone component:</p>
+    <pre><code>import &#123; Component, ChangeDetectionStrategy &#125; from '@angular/core';
+import &#123; CommonModule &#125; from '@angular/common';
+import &#123; MatButtonModule &#125; from '@angular/material/button';
+
+@Component(&#123;
+  selector: 'app-greeting',
+  standalone: true,
+  imports: [CommonModule, MatButtonModule],
+  template: `
+    &lt;div&gt;
+      &lt;h1&gt;Ciao &#123;&#123; name &#125;&#125;!&lt;/h1&gt;
+      &lt;button mat-raised-button (click)="onClick()"&gt;Clicca&lt;/button&gt;
+    &lt;/div&gt;
+  `,
+  styles: [`
+    div &#123; padding: 1rem; &#125;
+  `],
+  changeDetection: ChangeDetectionStrategy.OnPush
+&#125;)
+export class GreetingComponent &#123;
+  name = 'Angular';
+  
+  onClick() &#123;
+    console.log('Button clicked!');
+  &#125;
+&#125;</code></pre>
+
+    <p><strong>Punti chiave:</strong></p>
+    <mat-list>
+      <mat-list-item><code>standalone: true</code> &#8211; dichiara il componente come autonomo.</mat-list-item>
+      <mat-list-item><code>imports: [...]</code> &#8211; lista dei moduli/componenti/pipe di cui ha bisogno (non NgModule).</mat-list-item>
+      <mat-list-item><code>template/templateUrl</code> &#8211; HTML inline o da file.</mat-list-item>
+      <mat-list-item><code>styles/styleUrl</code> &#8211; stili locali, non globali.</mat-list-item>
+      <mat-list-item><code>changeDetection: ChangeDetectionStrategy.OnPush</code> &#8211; ottimizza le performance.</mat-list-item>
+    </mat-list>
+  </section>
+
+  <mat-divider></mat-divider>
+
+  <section class="section">
+    <h2>Creare un Standalone Component</h2>
+
+    <h3>Opzione 1: Angular CLI (Raccomandato)</h3>
+    <p>Il modo più veloce è usare il CLI:</p>
+    <pre><code>ng generate component features/my-button --standalone</code></pre>
+    <p>Questo crea automaticamente un file con <code>standalone: true</code> già configurato.</p>
+
+    <h3>Opzione 2: Manuale (per capire cosa succede)</h3>
+    <p>Crea una cartella <code>src/app/components/card/</code> con questi file:</p>
+    <p><strong>card.component.ts</strong></p>
+    <pre><code>import &#123; Component, ChangeDetectionStrategy &#125; from '@angular/core';
+import &#123; CommonModule &#125; from '@angular/common';
+
+@Component(&#123;
+  selector: 'app-card',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './card.component.html',
+  styleUrl: './card.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
+&#125;)
+export class CardComponent &#123;&#125;</code></pre>
+
+    <p><strong>card.component.html</strong></p>
+    <pre><code>&lt;div class="card"&gt;
+  &lt;ng-content&gt;&lt;/ng-content&gt;
+&lt;/div&gt;</code></pre>
+
+    <p><strong>card.component.scss</strong></p>
+    <pre><code>.card &#123;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 4px;
+&#125;</code></pre>
+
+    <h3>Prompt Copilot &#8211; creare standalone component</h3>
+    <pre><code>"Generate a standalone Angular component named 'ProductCard' that displays a product name, price and an 'Add to Cart' button. Use @Input for the product data, @Output for cart events, CommonModule, and OnPush change detection."</code></pre>
+    <p><strong>Spiegazione del prompt:</strong> specifica "standalone", nome componente, funzionalità (@Input/@Output), moduli da importare e la strategia di change detection. Copilot genererà il componente completo.</p>
+  </section>
+
+  <mat-divider></mat-divider>
+
+  <section class="section">
+    <h2>Usare un Standalone Component</h2>
+
+    <h3>Usare il componente nel template</h3>
+    <p>Una volta creato il componente, puoi usarlo come un normale tag HTML:</p>
+    <pre><code>&lt;app-card&gt;
+  &lt;h3&gt;Titolo&lt;/h3&gt;
+  &lt;p&gt;Contenuto della card&lt;/p&gt;
+&lt;/app-card&gt;</code></pre>
+
+    <h3>Usare il componente in un altro componente</h3>
+    <p>Per usare un standalone component dentro un altro componente, importalo semplicemente nell'array <code>imports</code>:</p>
+    <pre><code>import &#123; CardComponent &#125; from './card.component';
+
+@Component(&#123;
+  selector: 'app-dashboard',
+  standalone: true,
+  imports: [CommonModule, CardComponent],
+  template: `...`
+&#125;)
+export class DashboardComponent &#123;&#125;</code></pre>
+
+    <h3>Usare il componente in una route</h3>
+    <p>I standalone components si integrano perfettamente con il routing:</p>
+    <pre><code>export const routes: Routes = [
+  &#123; path: 'dashboard', component: DashboardComponent &#125;,
+  &#123; path: 'profile', component: ProfileComponent &#125;
+];</code></pre>
+
+    <p><strong>Niente moduli necessari!</strong></p>
+  </section>
+
+  <mat-divider></mat-divider>
+
+  <section class="section">
+    <h2>Ciclo di Vita (Lifecycle Hooks)</h2>
+    <p>
+      Ogni componente passa per diverse fasi: creazione, rendering, aggiornamento e distruzione.
+      Puoi "agganciarti" a questi momenti usando i lifecycle hooks.
+    </p>
+
+    <p><strong>Hook principali:</strong></p>
+    <mat-list>
+      <mat-list-item><code>ngOnInit</code> &#8211; chiamato una volta dopo il costruttore. Qui inizializzare dati.</mat-list-item>
+      <mat-list-item><code>ngOnChanges</code> &#8211; chiamato quando una proprietà @Input cambia.</mat-list-item>
+      <mat-list-item><code>ngOnDestroy</code> &#8211; chiamato prima che il componente sia distrutto. Pulisci risorse.</mat-list-item>
+      <mat-list-item><code>ngAfterViewInit</code> &#8211; la view è stata inizializzata (accedi a @ViewChild qui).</mat-list-item>
+    </mat-list>
+
+    <p><strong>Esempio:</strong></p>
+    <pre><code>import &#123; OnInit, OnDestroy &#125; from '@angular/core';
+
+export class MyComponent implements OnInit, OnDestroy &#123;
+  ngOnInit() &#123;
+    console.log('Componente inizializzato');
+  &#125;
+
+  ngOnDestroy() &#123;
+    console.log('Componente distrutto');
+    // Pulisci subscription, timer, ecc.
+  &#125;
+&#125;</code></pre>
+  </section>
+
+  <mat-divider></mat-divider>
+
+  <section class="section">
+    <h2>Best Practices per Standalone Components</h2>
+
+    <mat-list>
+      <mat-list-item><strong>Usa OnPush Change Detection:</strong> migliora le performance.</mat-list-item>
+      <mat-list-item><strong>Importa solo ciò che serve:</strong> mantieni i componenti leggeri.</mat-list-item>
+      <mat-list-item><strong>Nomina chiaro:</strong> usa suffissi descrittivi (es. <code>card.component.ts</code>).</mat-list-item>
+      <mat-list-item><strong>Organizza per feature:</strong> raggruppa componenti correlati in cartelle.</mat-list-item>
+      <mat-list-item><strong>Usa Input/Output:</strong> rendi i componenti riutilizzabili tramite props e events.</mat-list-item>
+    </mat-list>
+  </section>
+
+  <mat-divider></mat-divider>
+
+  <section class="section">
+    <h2>Prompt Copilot Avanzati</h2>
+
+    <h3>Creare una lista di componenti</h3>
+    <pre><code>"Create a standalone Angular component 'TodoList' that displays an array of todos with @Input, allows marking items as done, and emits an event when a todo is deleted via @Output. Use Material UI for buttons and checkboxes."</code></pre>
+
+    <h3>Componente con Form Reattivo</h3>
+    <pre><code>"Generate a standalone Angular component for a user registration form using FormBuilder and ReactiveFormsModule. Include validation, error messages, and a submit handler. Use OnPush change detection."</code></pre>
+
+    <h3>Componente con Data Fetch</h3>
+    <pre><code>"Create a standalone Angular component that fetches a list of users from an API using HttpClient and displays them in a table. Include loading and error states, use Signals for state management, and apply OnPush change detection."</code></pre>
+
+    <h3>Componente Generico/Reusable</h3>
+    <pre><code>"Build a reusable standalone 'DataTable' component that accepts @Input data (generic array), column definitions, and @Output events for row clicks. Use Material Table and include pagination."</code></pre>
+  </section>
+
+  <section class="section">
+    <h2>Risorse utili</h2>
+    <mat-list>
+      <mat-list-item>Documentazione ufficiale Angular: <a href="https://angular.io/guide/standalone-components" target="_blank">Standalone Components Guide</a></mat-list-item>
+      <mat-list-item>Angular Material: <a href="https://material.angular.io" target="_blank">material.angular.io</a></mat-list-item>
+    </mat-list>
+  </section>
+
+</div>

@@ -1,0 +1,257 @@
+<!-- Angular Learning Encyclopedia - Home Page -->
+<div class="home-container">
+  <header class="hero-section">
+    <h1>📚 Angular Learning Encyclopedia</h1>
+    <p class="subtitle">Una guida completa per imparare Angular 21 in modalità Zoneless</p>
+    <p class="description">
+      Benvenuto nella tua enciclopedia personale di Angular! Questa applicazione è strutturata come una serie di lezioni progressive,
+      ognuna con spiegazioni estensive, esempi di codice pratici e componenti di esempio realistici che puoi testare direttamente.
+    </p>
+  </header>
+
+  <section class="project-info">
+    <mat-card class="info-card">
+      <mat-card-title>Cosa Troverai</mat-card-title>
+      <mat-card-content>
+        <ul>
+          <li><strong>15 capitoli tematici</strong> che coprono tutto Angular da principiante ad avanzato</li>
+          <li><strong>Spiegazioni estensive</strong> di ogni concetto con context e best practices</li>
+          <li><strong>Esempi di codice</strong> direttamente copiabili e testabili</li>
+          <li><strong>Componenti live</strong> per vedere concetti in azione senza lasciare l'app</li>
+          <li><strong>Zoneless first</strong> - impari subito il nuovo standard di Angular</li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <mat-card-title>Come Usare Questa App</mat-card-title>
+      <mat-card-content>
+        <ol>
+          <li>Naviga il menu a sinistra oppure clicca una pagina qui sotto</li>
+          <li>Leggi la spiegazione teorica e gli esempi di codice</li>
+          <li>Osserva i componenti di esempio live nella pagina (se disponibili)</li>
+          <li>Prova a modificare il codice e vedere i risultati in tempo reale</li>
+          <li>Prendi appunti e pratica i concetti nei tuoi progetti</li>
+        </ol>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <section class="pages-section">
+    <h2>Indice delle Lezioni</h2>
+    <div class="pages-grid">
+      @for (page of pages; track page.route; let idx = $index) {
+        <mat-card class="page-card" [class.expanded]="expandedIndex() === idx">
+          <mat-card-header (click)="togglePage(idx)">
+            <div class="card-header">
+              <mat-icon class="page-icon">{{ page.icon }}</mat-icon>
+              <div class="header-text">
+                <mat-card-title>{{ page.title }}</mat-card-title>
+                <span class="difficulty" [ngClass]="'difficulty-' + page.difficulty.toLowerCase()">
+                  {{ page.difficulty }}
+                </span>
+              </div>
+            </div>
+          </mat-card-header>
+
+          <mat-card-content *ngIf="expandedIndex() === idx">
+            <p class="description-text">{{ page.description }}</p>
+            <a [routerLink]="page.route" class="go-link">
+              Vai alla lezione <mat-icon>arrow_forward</mat-icon>
+            </a>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </section>
+</div>
+
+<style scoped>
+  .home-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .hero-section {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .hero-section h1 {
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem 0;
+    color: #3f51b5;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 0.5rem 0 0.5rem 0;
+  }
+
+  .description {
+    font-size: 0.95rem;
+    color: #888;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .project-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-card {
+    padding: 1.5rem;
+  }
+
+  .info-card ul, .info-card ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .info-card li {
+    margin: 0.4rem 0;
+    line-height: 1.5;
+    font-size: 0.95rem;
+  }
+
+  .pages-section h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1.5rem 0;
+    color: #333;
+  }
+
+  .pages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .page-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+  }
+
+  .page-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    padding: 1rem;
+  }
+
+  .page-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: #3f51b5;
+    flex-shrink: 0;
+  }
+
+  .header-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  mat-card-title {
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .difficulty {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    width: fit-content;
+  }
+
+  .difficulty-beginner {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  .difficulty-intermediate {
+    background: #fff3e0;
+    color: #e65100;
+  }
+
+  .difficulty-advanced {
+    background: #fce4ec;
+    color: #c2185b;
+  }
+
+  mat-card-content {
+    padding: 0;
+  }
+
+  .description-text {
+    margin: 1rem;
+    line-height: 1.6;
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  .go-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #3f51b5;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 1rem 1rem 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+  }
+
+  .go-link:hover {
+    background: rgba(63, 81, 181, 0.1);
+  }
+
+  .go-link mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (max-width: 1024px) {
+    .project-info {
+      grid-template-columns: 1fr;
+    }
+
+    .pages-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .home-container {
+      padding: 1rem 0.5rem;
+    }
+
+    .hero-section h1 {
+      font-size: 1.8rem;
+    }
+
+    .pages-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

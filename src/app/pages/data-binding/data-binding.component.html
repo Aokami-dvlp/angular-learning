@@ -1,0 +1,446 @@
+<div class="page-container">
+  <h1>03 - Data Binding</h1>
+
+  <p class="lead">
+    Il data binding è il cuore della reattività in Angular. Ti permette di sincronizzare automaticamente i dati tra il componente e il template, 
+    creando interfacce utente dinamiche e responsabili. In questa sezione esploreremo tutte le forme di data binding disponibili in Angular modern.
+  </p>
+
+  <!-- INTRODUZIONE AL DATA BINDING -->
+  <mat-card>
+    <mat-card-title>Che cos'è il Data Binding?</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <p>
+        Il <strong>data binding</strong> è il meccanismo mediante il quale Angular sincronizza i dati tra il componente TypeScript e il template HTML. 
+        Esistono quattro forme principali di data binding, ciascuna con un flusso di dati specifico:
+      </p>
+      <ul class="binding-types">
+        <li><strong>Property Binding (→):</strong> Dal componente al template</li>
+        <li><strong>Event Binding (←):</strong> Dal template al componente</li>
+        <li><strong>Two-Way Binding (↔):</strong> Bidirezionale, sincronizzazione continua</li>
+        <li><strong>Interpolation:</strong> Caso speciale di property binding</li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- PROPERTY BINDING -->
+  <mat-card>
+    <mat-card-title>Property Binding</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <p>
+        Il property binding permette di legare le proprietà e gli attributi dell'elemento HTML ai dati del componente. 
+        I dati scorrono unidirezionalmente dal componente al template.
+      </p>
+
+      <h4>Sintassi e Varianti</h4>
+      <pre><code>&#60;!-- Forma canonica con [] --&#62;
+&#60;img [src]="imagePath" [alt]="imageAlt" &#62;
+
+&#60;!-- Bind ad attributi standard --&#62;
+&#60;button [disabled]="isDisabled"&#62;Clicca&#60;/button&#62;
+&#60;div [title]="tooltipText"&#62;Hover per tooltip&#60;/div&#62;
+
+&#60;!-- Bind a proprietà personalizzate --&#62;
+&#60;app-custom-component [inputData]="myData"&#62;&#60;/app-custom-component&#62;
+
+&#60;!-- Binding di classe e stile --&#62;
+&#60;div [class.active]="isActive" [style.color]="textColor"&#62;&#60;/div&#62;
+
+&#60;!-- Binding condizionale di style multipli --&#62;
+&#60;div [ngStyle]="&#123;'color': isDanger ? 'red' : 'green', 'font-size': fontSize + 'px'&#125;"&#62;&#60;/div&#62;</code></pre>
+
+      <h4>Proprietà vs Attributi</h4>
+      <p>
+        È fondamentale comprendere la differenza:
+      </p>
+      <ul>
+        <li><strong>Attributi HTML:</strong> Definiti nell'HTML, statico
+        <li><strong>Proprietà DOM:</strong> Proprietà dinamiche dell'oggetto DOM, che Angular modifica
+      </ul>
+      <pre><code>&#60;!-- Proprietà DOM (consigliato) --&#62;
+&#60;img [src]="imagePath"&#62; &#60;!-- Modifica property .src --&#62;
+
+&#60;!-- Attributo HTML (meno comune, con bind: prefix) --&#62;
+&#60;img [attr.src]="imagePath"&#62; &#60;!-- Modifica attribute src --&#62;
+
+&#60;!-- Utile per aria, data-, e attributi custom --&#62;
+&#60;button [attr.aria-label]="buttonLabel"&#62;OK&#60;/button&#62;
+&#60;div [attr.data-id]="userId"&#62;&#60;/div&#62;</code></pre>
+
+      <h4>Casi d'Uso Comuni</h4>
+      <mat-list>
+        <mat-list-item>Disabilitare bottoni condizionalmente</mat-list-item>
+        <mat-list-item>Impostare dinamicamente src di immagini e link</mat-list-item>
+        <mat-list-item>Mostrare/nascondere elementi con ngIf</mat-list-item>
+        <mat-list-item>Applicare classi CSS condizionalmente</mat-list-item>
+        <mat-list-item>Passare dati tra componenti (parent → child)</mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- EVENT BINDING -->
+  <mat-card>
+    <mat-card-title>Event Binding</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <p>
+        L'event binding permette di catturare gli eventi del DOM (click, input, keyup, ecc.) e invocare metodi del componente. 
+        I dati scorrono dal template al componente.
+      </p>
+
+      <h4>Sintassi Fondamentale</h4>
+      <pre><code>&#60;!-- Event binding standard --&#62;
+&#60;button (click)="onClick()"&#62;Clicca&#60;/button&#62;
+&#60;input (input)="onInput($event)"&#62;
+&#60;div (mouseover)="onHover()"&#62;&#60;/div&#62;
+
+&#60;!-- Con parametri --&#62;
+&#60;button (click)="delete(user.id)"&#62;Elimina&#60;/button&#62;
+&#60;button (click)="select(item, $event)"&#62;Seleziona&#60;/button&#62;
+
+&#60;!-- Eventi keyboard --&#62;
+&#60;input (keyup)="onKeyUp($event)"&#62;
+&#60;input (keyup.enter)="submit()"&#62; &#60;!-- Solo Enter --&#62;
+&#60;input (keydown.escape)="cancel()"&#62; &#60;!-- Solo Escape --&#62;
+
+&#60;!-- Eventi form --&#62;
+&#60;form (submit)="onSubmit()"&#62;...&#60;/form&#62;
+&#60;input (blur)="onBlur()"&#62;
+&#60;select (change)="onSelectionChange($event)"&#62;...&#60;/select&#62;</code></pre>
+
+      <h4>Oggetto $event</h4>
+      <p>
+        Ogni evento passa un oggetto <code>$event</code> che contiene informazioni sull'evento:
+      </p>
+      <pre><code>export class MyComponent &#123;
+  onInput(event: Event) &#123;
+    const target = event.target as HTMLInputElement;
+    const value = target.value;
+    console.log('Valore:', value);
+  &#125;
+
+  onClick(event: MouseEvent) &#123;
+    console.log('X:', event.clientX);
+    console.log('Y:', event.clientY);
+    event.preventDefault();
+    event.stopPropagation();
+  &#125;
+
+  onKeyUp(event: KeyboardEvent) &#123;
+    if (event.key === 'Enter') &#123;
+      this.submit();
+    &#125;
+  &#125;
+&#125;</code></pre>
+
+      <h4>Prevenzione Evento e Propagazione</h4>
+      <pre><code>&#60;!-- Prevenire default e fermare propagazione --&#62;
+&#60;form (submit)="$event.preventDefault()"&#62;...&#60;/form&#62;
+&#60;button (click)="$event.stopPropagation()"&#62;Non propagare&#60;/button&#62;
+
+&#60;!-- In template con preventDefault() e stopPropagation() --&#62;
+&#60;a href="#" (click)="navigate(); $event.preventDefault()"&#62;Link&#60;/a&#62;</code></pre>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- TWO-WAY BINDING -->
+  <mat-card>
+    <mat-card-title>Two-Way Binding</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <p>
+        Il two-way binding sincronizza automaticamente i dati in entrambe le direzioni. Quando il template cambia, il componente si aggiorna, 
+        e viceversa. È la forma più comoda per lavorare con form e input.
+      </p>
+
+      <h4>Sintassi e Abbreviazioni</h4>
+      <pre><code>&#60;!-- Forma completa: property binding + event binding --&#62;
+&#60;input [value]="name" (input)="name = $event.target.value" &#62;
+
+&#60;!-- Abbreviazione con [(ngModel)] --&#62;
+&#60;input [(ngModel)]="name"&#62;
+
+&#60;!-- Con Form API moderna (più raccomandato) --&#62;
+&#60;input [formControl]="nameControl"&#62;
+
+&#60;!-- Two-way binding con componenti custom --&#62;
+&#60;app-counter [(count)]="totalCount"&#62;&#60;/app-counter&#62;</code></pre>
+
+      <h4>ngModel - La Via Classica</h4>
+      <p>
+        Per usare <code>[(ngModel)]</code>, è necessario importare <code>FormsModule</code>:
+      </p>
+      <pre><code>import &#123; FormsModule &#125; from '@angular/forms';
+
+@Component(&#123;
+  selector: 'app-my-form',
+  standalone: true,
+  imports: [FormsModule],
+  template: 'Template string with input binding'
+&#125;)
+export class MyFormComponent &#123;
+  firstName = '';
+  lastName = '';
+&#125;</code></pre>
+
+      <h4>Form API Moderna (Reattiva)</h4>
+      <p>
+        Per form più complessi, è consigliato usare FormControl e FormGroup:
+      </p>
+      <pre><code>import &#123; ReactiveFormsModule, FormControl &#125; from '@angular/forms';
+
+@Component(&#123;
+  selector: 'app-reactive-form',
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  template: 'Reactive form template'
+&#125;)
+export class ReactiveFormComponent &#123;
+  emailControl = new FormControl('', [Validators.required, Validators.email]);
+&#125;</code></pre>
+
+      <h4>Implementare Two-Way Binding in Componenti Custom</h4>
+      <p>
+        Per permettere two-way binding in un componente personalizzato, usa <code>@Input</code> e <code>@Output</code> con una convenzione:
+      </p>
+      <pre><code>import &#123; Component, Input, Output, EventEmitter &#125; from '@angular/core';
+
+@Component(&#123;
+  selector: 'app-counter',
+  standalone: true,
+  template: 'Counter component template'
+&#125;)
+export class CounterComponent &#123;
+  @Input() count = 0;
+  @Output() countChange = new EventEmitter&#60;number&#62;();
+
+  increment() &#123;
+    this.countChange.emit(this.count + 1);
+  &#125;
+
+  decrement() &#123;
+    this.countChange.emit(this.count - 1);
+  &#125;
+&#125;</code></pre>
+
+      <p style="margin-top: 1rem; padding: 1rem; background: #f9f9f9; border-left: 4px solid #1976d2;">
+        <strong>Convenzione importante:</strong> La coppia @Input/@Output per due-way binding deve seguire il pattern 
+        <code>propertyName</code> e <code>propertyNameChange</code>. In questo caso: <code>count</code> e <code>countChange</code>. 
+        Uso: &#60;app-counter [(count)]="myCount"&#62;&#60;/app-counter&#62;
+      </p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- INTERPOLATION -->
+  <mat-card>
+    <mat-card-title>Interpolation</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <p>
+        L'interpolation è un caso speciale di property binding che permette di inserire valori dinamici direttamente nel testo HTML usando la sintassi doppia graffa.
+      </p>
+
+      <h4>Sintassi Base</h4>
+      <pre><code>&#60;!-- Variabili semplici --&#62;
+&#60;p&#62;Ciao &#123; &#123; name &#125; &#125;!&#60;/p&#62;
+&#60;p&#62;Totale: &#123; &#123; price * quantity &#125; &#125;&#60;/p&#62;
+
+&#60;!-- Proprietà di oggetti --&#62;
+&#60;p&#62;&#123; &#123; user.firstName &#125; &#125; &#123; &#123; user.lastName &#125; &#125;&#60;/p&#62;
+&#60;p&#62;&#123; &#123; product.details.category &#125; &#125;&#60;/p&#62;
+
+&#60;!-- Metodi --&#62;
+&#60;p&#62;&#123; &#123; getFullName() &#125; &#125;&#60;/p&#62;
+&#60;p&#62;Data: &#123; &#123; formatDate(today) &#125; &#125;&#60;/p&#62;
+
+&#60;!-- Operazioni ternarie --&#62;
+&#60;p&#62;&#123; &#123; isActive ? 'Attivo' : 'Inattivo' &#125; &#125;&#60;/p&#62;
+
+&#60;!-- Operatori e espressioni --&#62;
+&#60;p&#62;Numero: &#123; &#123; count + 5 &#125; &#125;&#60;/p&#62;
+&#60;p&#62;Disponibile: &#123; &#123; stock > 0 &#125; &#125;&#60;/p&#62;</code></pre>
+
+      <h4>Cosa Puoi Fare</h4>
+      <mat-list>
+        <mat-list-item>Accedere a proprietà del componente</mat-list-item>
+        <mat-list-item>Eseguire operazioni aritmetiche e logiche</mat-list-item>
+        <mat-list-item>Chiamare metodi del componente</mat-list-item>
+        <mat-list-item>Usare l'operatore ternario (? :)</mat-list-item>
+        <mat-list-item>Accedere a proprietà nidificate</mat-list-item>
+      </mat-list>
+
+      <h4>Cosa NON Puoi Fare</h4>
+      <mat-list>
+        <mat-list-item>Dichiarare variabili nuove</mat-list-item>
+        <mat-list-item>Usare operatori di controllo del flusso (if, for) - usa direttive strutturali</mat-list-item>
+        <mat-list-item>Usare espressioni regolari</mat-list-item>
+        <mat-list-item>Creare variabili globali o modificare il scope globale</mat-list-item>
+        <mat-list-item>Eseguire operazioni side-effect</mat-list-item>
+      </mat-list>
+
+      <h4>Prestazioni e Best Practices</h4>
+      <p>
+        L'interpolation innesca change detection ogni volta che viene valutata. Per prestazioni ottimali:
+      </p>
+      <ul>
+        <li>Evita di chiamare metodi costosi frequentemente</li>
+        <li>Usa Pipes per trasformazioni di dati (date, currency, etc.)</li>
+        <li>Considera di usare OnPush change detection strategy</li>
+        <li>Memoriizza i risultati costosi in proprietà del componente</li>
+      </ul>
+      <pre><code>&#60;!-- ❌ Non consigliato: metodo costoso in ogni change detection --&#62;
+&#60;p&#62;&#123; &#123; expensiveCalculation() &#125; &#125;&#60;/p&#62;
+
+&#60;!-- ✅ Consigliato: proprietà pre-calcolata --&#62;
+export class MyComponent &#123;
+  result = this.expensiveCalculation();
+&#125;
+
+&#60;!-- ✅ Consigliato: usa Pipes --&#62;
+&#60;p&#62;&#123; &#123; price | currency &#125; &#125;&#60;/p&#62;
+&#60;p&#62;&#123; &#123; birthDate | date:'dd/MM/yyyy' &#125; &#125;&#60;/p&#62;</code></pre>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- BINDING DI CLASSE E STILE -->
+  <mat-card>
+    <mat-card-title>Binding di Classe e Stile</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <p>
+        Angular fornisce sintassi speciale per legare classi CSS e stili inline dinamicamente.
+      </p>
+
+      <h4>Class Binding - [class]</h4>
+      <pre><code>&#60;!-- Aggiungere/rimuovere una singola classe --&#62;
+&#60;div [class.active]="isActive"&#62;Elemento&#60;/div&#62;
+&#60;button [class.disabled]="isDisabled"&#62;Pulsante&#60;/button&#62;
+
+&#60;!-- Combinare con classi statiche --&#62;
+&#60;div class="container" [class.highlighted]="isSelected"&#62;&#60;/div&#62;
+
+&#60;!-- Legare più classi contemporaneamente --&#62;
+&#60;div [class]="getDynamicClass()"&#62;&#60;/div&#62;
+
+&#60;!-- ngClass per logica complessa --&#62;
+&#60;div [ngClass]="&#123; 'active': isActive, 'disabled': isDisabled &#125;"&#62;&#60;/div&#62;
+
+&#60;!-- ngClass con array --&#62;
+&#60;div [ngClass]="[baseClass, getConditionalClass()]"&#62;&#60;/div&#62;</code></pre>
+
+      <h4>Style Binding - [style]</h4>
+      <pre><code>&#60;!-- Stile singolo --&#62;
+&#60;div [style.color]="textColor"&#62;Testo colorato&#60;/div&#62;
+&#60;div [style.background-color]="bgColor"&#62;&#60;/div&#62;
+&#60;div [style.width.px]="width"&#62;
+
+&#60;!-- Multipli stili --&#62;
+&#60;div [ngStyle]="&#123; 'color': textColor, 'font-size': fontSize + 'px' &#125;"&#62;&#60;/div&#62;
+
+&#60;!-- Condizionale --&#62;
+&#60;div [style.display]="isVisible ? 'block' : 'none'"&#62;Contenuto&#60;/div&#62;
+
+&#60;!-- Da oggetto --&#62;
+&#60;div [ngStyle]="getStyles()"&#62;&#60;/div&#62;</code></pre>
+
+      <h4>Differenza tra [class], [ngClass], e classi statiche</h4>
+      <mat-list>
+        <mat-list-item><strong>[class.nome]:</strong> Per singola classe condizionale</mat-list-item>
+        <mat-list-item><strong>[class]:</strong> Sostituisce tutte le classi</mat-list-item>
+        <mat-list-item><strong>[ngClass]:</strong> Più flessibile, combinabili con statiche</mat-list-item>
+        <mat-list-item><strong>class="...":</strong> Classi statiche applicate sempre</mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- DEMO INTERATTIVA -->
+  <mat-card>
+    <mat-card-title>Demo Interattiva</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <app-example-data-binding></app-example-data-binding>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- PROMPT COPILOT AVANZATI -->
+  <mat-card>
+    <mat-card-title>🤖 Prompt Copilot Ottimizzati</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <p>
+        Usa questi prompt per sfruttare al massimo GitHub Copilot nel contesto del data binding:
+      </p>
+
+      <h4>Prompt 1: Form Reattivo Completo</h4>
+      <pre><code>"Crea un componente Angular standalone che implementa un form reattivo con FormGroup.
+      Include validazione email e password con messaggi di errore dinamici.
+      Usa OnPush change detection e Signals per gestire lo stato del form.
+      Stili con Angular Material e SCSS. Includi un pulsante submit disabilitato se il form non è valido."</code></pre>
+
+      <h4>Prompt 2: Binding Dinamico Avanzato</h4>
+      <pre><code>"Crea un componente che mostra una lista di prodotti con binding dinamico di:
+      - Classe CSS basata su proprietà (disponibile, in sconto, nuovo)
+      - Stile colore basato su categoria
+      - Event binding per aggiungere/rimuovere dal carrello
+      - Two-way binding per quantità con incremento/decremento
+      Usa Signals per lo stato del carrello e ChangeDetectionStrategy.OnPush."</code></pre>
+
+      <h4>Prompt 3: Validazione e Feedback Real-Time</h4>
+      <pre><code>"Genera un componente di input email con validazione real-time che:
+      - Mostra messaggi di errore condizionali per email non valida
+      - Cambia colore di bordo da rosso (errore) a verde (valido)
+      - Disabilita pulsante submit finché non è valido
+      - Usa [(ngModel)] per two-way binding
+      - Include indicatore visuale di validità (icona check/x)"</code></pre>
+
+      <h4>Prompt 4: Gestione di Dati Nidificati</h4>
+      <pre><code>"Crea un componente che gestisce un oggetto utente nidificato con:
+      - Property binding a proprietà profonde (user.address.city)
+      - Two-way binding per form di modifica indirizzo
+      - Validazione form con feedback visuale
+      - Binding di stile condizionale se l'indirizzo è incompleto
+      Usa Signals per aggiornamenti reattivi e OnPush change detection."</code></pre>
+
+      <h4>Prompt 5: Data Binding con Async Pipe</h4>
+      <pre><code>"Implementa un componente che:
+      - Carica dati async da un servizio Observable
+      - Usa async pipe per il binding
+      - Mostra uno spinner di caricamento durante il fetch
+      - Gestisce errori con messaggi condizionali
+      - Implementa retry logic su fallimento
+      Usa OnPush strategy e Signals dove appropriato."</code></pre>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- BEST PRACTICES E PERFORMANCE -->
+  <mat-card>
+    <mat-card-title>Best Practices e Performance</mat-card-title>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <h4>✅ Consigli per Ottimizzare il Data Binding</h4>
+      <ul class="best-practices">
+        <li><strong>Usa OnPush Change Detection:</strong> Riduce il numero di cicli di change detection</li>
+        <li><strong>Evita Metodi Costosi in Interpolazione:</strong> Usa proprietà pre-calcolate o computed signals</li>
+        <li><strong>Usa Pipes per Trasformazioni:</strong> Più performante delle trasformazioni inline</li>
+        <li><strong>Prefierisci Signals a BehaviorSubject:</strong> Più efficienti e granulari</li>
+        <li><strong>Implementa trackBy in *ngFor:</strong> Migliora le prestazioni delle liste</li>
+        <li><strong>Usa ngIf al posto di CSS display:none:</strong> Non renderizza elementi nascosti</li>
+        <li><strong>Evita Binding in ngFor di Oggetti Complessi:</strong> Usa compareFn o trackBy</li>
+        <li><strong>Memoriizza Risultati Computati:</strong> Evita ricalcoli inutili con computed()</li>
+      </ul>
+
+      <h4>❌ Errori Comuni da Evitare</h4>
+      <ul class="best-practices errors">
+        <li><strong>Property Binding a Metodi Impuri:</strong> Causano re-render costanti</li>
+        <li><strong>Event Binding senza preventDefault:</strong> Può causare comportamenti indesiderati</li>
+        <li><strong>Two-Way Binding in Form Complessi:</strong> Usa FormGroup per migliore control</li>
+        <li><strong>Nesting Profondo nei Binding:</strong> Rende il debugging difficile</li>
+        <li><strong>Binding a Variabili Globali:</strong> Crea dipendenze nascoste</li>
+        <li><strong>Ignorare TypeScript in Template:</strong> Usa type-safe template checking</li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+
+</div>

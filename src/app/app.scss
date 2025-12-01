@@ -1,0 +1,85 @@
+/* Local styles for the app component */
+
+.spacer { flex: 1 1 auto; }
+
+/* Sidenav layout fixes */
+.sidenav-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0; /* allow children to control scrolling */
+  width: 100%;
+  background: #f5f7fb;
+}
+
+/* Make the router-outlet fill available space */
+router-outlet + * {
+  flex: 1 1 auto;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+}
+
+/* Ensure mat-list-items in other contexts look good too */
+mat-list-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Sidebar nav links: ensure icon and text are vertically centered */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-link mat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-link span {
+  line-height: 1;
+}
+
+/* Stronger rules to ensure vertical centering regardless of mat-list internal markup */
+.sidenav .nav-link {
+  height: 48px; /* consistent list item height */
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  box-sizing: border-box;
+}
+.sidenav .nav-link mat-icon {
+  height: 24px;
+  width: 24px;
+}
+.sidenav .nav-link span,
+.sidenav .nav-link .mat-list-item-content,
+.sidenav .nav-link .mat-line {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+}
+
+mat-list-item .spacer { flex: 1 1 auto; }
+mat-list-item button[mat-icon-button] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 36px;
+}
+mat-list-item mat-icon {
+  font-size: 20px;
+  line-height: 20px;
+}
+
+/* Section title padding */
+mat-card.demo-section > mat-card-title,
+mat-card.demo-section mat-card-title {
+  padding: 16px;
+}
+
+.container {
+  display: block;
+}
+

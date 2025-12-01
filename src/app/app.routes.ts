@@ -1,0 +1,43 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
+import { IntroComponent } from './pages/intro/intro.component';
+import { ComponentsComponent } from './pages/components/components.component';
+import { DataBindingComponent } from './pages/data-binding/data-binding.component';
+import { DirectivesComponent } from './pages/directives/directives.component';
+import { InputOutputComponent } from './pages/input-output/input-output.component';
+import { ChangeDetectionComponent } from './pages/change-detection/change-detection.component';
+import { SignalsComponent } from './pages/signals/signals.component';
+import { DiServicesComponent } from './pages/di-services/di-services.component';
+import { RoutingComponent } from './pages/routing/routing.component';
+import { FormsComponent } from './pages/forms/forms.component';
+import { HttpComponent } from './pages/http/http.component';
+import { RxjsComponent } from './pages/rxjs/rxjs.component';
+import { StylingComponent } from './pages/styling/styling.component';
+import { StateMgmtComponent } from './pages/state-mgmt/state-mgmt.component';
+import { TestingComponent } from './pages/testing/testing.component';
+import { PerformanceComponent } from './pages/performance/performance.component';
+import { SsrComponent } from './pages/ssr/ssr.component';
+import { AdvancedComponent } from './pages/advanced/advanced.component';
+
+export const routes: Routes = [
+  { path: '', component: HomeComponent, pathMatch: 'full' },
+  { path: 'intro', component: IntroComponent },
+  { path: 'components', component: ComponentsComponent },
+  { path: 'data-binding', component: DataBindingComponent },
+  { path: 'directives', component: DirectivesComponent },
+  { path: 'input-output', component: InputOutputComponent },
+  { path: 'change-detection', component: ChangeDetectionComponent },
+  { path: 'signals', component: SignalsComponent },
+  { path: 'di-services', component: DiServicesComponent },
+  { path: 'routing', component: RoutingComponent },
+  { path: 'forms', component: FormsComponent },
+  { path: 'http', component: HttpComponent },
+  { path: 'rxjs', component: RxjsComponent },
+  { path: 'styling', component: StylingComponent },
+  { path: 'state-mgmt', component: StateMgmtComponent },
+  { path: 'testing', component: TestingComponent },
+  { path: 'performance', component: PerformanceComponent },
+  { path: 'ssr', component: SsrComponent },
+  { path: 'advanced', component: AdvancedComponent },
+  { path: '**', redirectTo: '' }
+];

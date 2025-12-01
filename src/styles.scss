@@ -1,0 +1,313 @@
+﻿@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* Global styles to make the app look consistent with Material theme */
+
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	background: #f5f7fb; /* light neutral background */
+	color: rgba(0,0,0,0.87);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Center the root app and give some breathing room */
+app-root {
+	display: flex;
+	min-height: 100vh;
+	align-items: stretch;
+	justify-content: stretch;
+	padding: 0;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+/* Make material cards consistent width */
+mat-card.demo-section {
+	width: 100%;
+	max-width: 720px;
+}
+
+/* Small utility */
+.container { width: 100%; max-width: 720px; }
+
+/* Ensure mat-icon shows properly */
+.mat-icon { font-size: 20px; }
+
+/* You can add other global styles here */
+
+/* Ensure all mat-card titles have consistent padding */
+mat-card-title,
+mat-card > mat-card-title {
+	padding: 16px;
+}
+
+/* Safe code block styling: prevents text overlap with background */
+pre {
+	background: #f5f5f5;
+	padding: 0.75rem;
+	border-radius: 4px;
+	overflow: auto;
+	font-size: 0.85rem;
+	line-height: 1.6;
+	margin: 1rem 0;
+}
+
+pre code {
+	background: transparent;
+	padding: 0;
+	border-radius: 0;
+	font-family: 'Courier New', Courier, monospace;
+	line-height: 1.6;
+	display: block;
+	white-space: pre;
+	word-break: break-word;
+	word-wrap: break-word;
+}
+
+/* ========================================
+   CHAPTER PAGES UNIFIED STYLING
+   ======================================== */
+
+/* Page container - consistent layout for all chapter pages */
+.page-container {
+	max-width: 980px;
+	margin: 2rem auto;
+	padding: 1rem;
+}
+
+/* Main page headings */
+h1 {
+	color: #1976d2;
+	margin-bottom: 2rem;
+	font-size: 2rem;
+	font-weight: 600;
+	letter-spacing: -0.5px;
+}
+
+h2 {
+	color: #1976d2;
+	margin-top: 1.5rem;
+	margin-bottom: 1rem;
+	font-size: 1.5rem;
+	font-weight: 500;
+	letter-spacing: -0.3px;
+}
+
+h3 {
+	color: #1565c0;
+	margin-top: 1.25rem;
+	margin-bottom: 0.75rem;
+	font-size: 1.25rem;
+	font-weight: 500;
+}
+
+h4 {
+	color: #1976d2;
+	margin-top: 1.5rem;
+	margin-bottom: 0.75rem;
+	font-size: 1.1rem;
+	font-weight: 500;
+	letter-spacing: 0.3px;
+}
+
+/* Lead paragraph for chapter introductions */
+p.lead {
+	font-size: 1.1rem;
+	color: #555;
+	line-height: 1.6;
+	margin-bottom: 2rem;
+	font-weight: 400;
+}
+
+/* Section divider for readability */
+.section {
+	margin-top: 2rem;
+	margin-bottom: 1rem;
+}
+
+/* Inline code styling */
+code {
+	background: #f5f5f5;
+	padding: 0.2rem 0.4rem;
+	border-radius: 3px;
+	font-family: 'Courier New', monospace;
+	font-size: 0.9em;
+	color: #d63384;
+	border: 1px solid #e9ecef;
+}
+
+/* List styling - binding types, features, best practices */
+ul.binding-types,
+ul.features-list,
+ul.best-practices,
+ul.comparison-list {
+	list-style: none;
+	padding: 0;
+	margin: 1rem 0;
+}
+
+ul.binding-types li,
+ul.features-list li,
+ul.comparison-list li {
+	padding: 0.5rem 0;
+	border-left: 4px solid #1976d2;
+	padding-left: 1rem;
+	margin-bottom: 0.5rem;
+	color: #333;
+}
+
+ul.best-practices li {
+	padding: 0.75rem 1rem;
+	margin-bottom: 0.5rem;
+	background: #f9f9f9;
+	border-radius: 4px;
+	border-left: 4px solid #1976d2;
+	color: #333;
+}
+
+/* Error list styling (red accent) */
+ul.best-practices.errors li {
+	border-left-color: #d32f2f;
+	background: #fff3f3;
+}
+
+/* Material Card styling - consistent with chapters */
+mat-card {
+	margin-bottom: 2rem;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	transition: box-shadow 0.3s ease;
+	background: #ffffff;
+
+	&:hover {
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+	}
+
+	/* Lead card styling */
+	&.lead {
+		background: linear-gradient(135deg, #f5f7fb 0%, #e3f2fd 100%);
+		border-left: 4px solid #1976d2;
+		margin-bottom: 1.5rem;
+	}
+}
+
+/* Material Card Title - consistent styling */
+mat-card-title {
+	padding: 16px;
+	font-size: 1.25rem;
+	color: #1976d2;
+	font-weight: 500;
+	border-bottom: 1px solid #e0e0e0;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+
+	/* Icon support for titles */
+	&::before {
+		content: '';
+	}
+}
+
+/* Material Card Content - consistent padding and typography */
+mat-card-content {
+	padding: 1rem;
+
+	p {
+		line-height: 1.6;
+		color: #555;
+		margin-bottom: 1rem;
+		font-size: 0.95rem;
+	}
+
+	code {
+		background: #f5f5f5;
+		padding: 0.2rem 0.4rem;
+		border-radius: 3px;
+		font-family: 'Courier New', monospace;
+		font-size: 0.9em;
+		color: #d63384;
+		border: 1px solid #e9ecef;
+	}
+
+	ul, ol {
+		margin-left: 1.5rem;
+		margin-bottom: 1rem;
+
+		li {
+			margin-bottom: 0.5rem;
+			line-height: 1.6;
+			color: #555;
+		}
+	}
+}
+
+/* Material List Items - consistent styling */
+mat-list-item {
+	height: auto;
+	padding: 0.75rem 0 !important;
+	color: #555;
+	font-size: 0.95rem;
+
+	&::before {
+		background: transparent !important;
+	}
+}
+
+/* Link styling in content */
+a {
+	color: #1976d2;
+	text-decoration: none;
+	transition: color 0.2s ease;
+
+	&:hover {
+		color: #1565c0;
+		text-decoration: underline;
+	}
+
+	&:visited {
+		color: #7b1fa2;
+	}
+}
+
+/* Strong emphasis */
+strong {
+	font-weight: 600;
+	color: #1565c0;
+}
+
+/* Divider styling */
+mat-divider {
+	margin: 0.5rem 0 !important;
+	opacity: 0.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.page-container {
+		margin: 1rem auto;
+		padding: 0.5rem;
+	}
+
+	h1 {
+		font-size: 1.5rem;
+		margin-bottom: 1rem;
+	}
+
+	h2 {
+		font-size: 1.25rem;
+	}
+
+	p.lead {
+		font-size: 1rem;
+	}
+
+	mat-card {
+		margin-bottom: 1.5rem;
+	}
+}
+
